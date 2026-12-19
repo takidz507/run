@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="Runa — lightweight rooms for conversations, shared tasks, live notes, and files. No accounts. Just connect.">
-<title>Runa — make room for good work</title>
+<meta name="description" content="Runa — lightweight rooms for conversations, live sharing and collaboration for everyone. No accounts. Just connect.">
+<title>Runa — rooms for chat, live and collaboration</title>
 <script>
 try{var _t=localStorage.getItem('run_theme');if(_t){var _m={dark:'warm-night',light:'warm-paper',amoled:'true-black'};document.documentElement.dataset.theme=_m[_t]||_t;}if(localStorage.getItem('run_details_hidden')==='1'){document.documentElement.classList.add('hide-details');}}catch(e){}
 </script>
@@ -557,7 +557,7 @@ body.rt-seeking #rtTransferScreen .rt-wire,body.rt-linked #rtTransferScreen .rt-
 <style>
 /* Runa v6 glass identity — override layer, load AFTER the main <style>.
    Preserves all markup/JS: only CSS variables + surface treatment change.
-   Default theme = glass dark; warm-paper = clean Classroom-like light. */
+   Default theme = glass dark; warm-paper = clean light. */
 :root{
   --bg:#08110f;--bg-elevated:rgba(18,30,28,.72);--panel:rgba(22,38,35,.66);
   --panel-soft:rgba(255,255,255,.055);--panel-hover:rgba(255,255,255,.09);
@@ -573,7 +573,7 @@ body.rt-seeking #rtTransferScreen .rt-wire,body.rt-linked #rtTransferScreen .rt-
   --glass-border:1px solid rgba(200,245,230,.14);
   --glass-highlight:inset 0 1px 0 rgba(255,255,255,.10);
 }
-:root[data-theme="warm-paper"]{ /* clean Classroom-like light */
+:root[data-theme="warm-paper"]{ /* clean light */
   --bg:#f4f6f5;--bg-elevated:#ffffff;--panel:#ffffff;--panel-soft:#eef3f1;
   --panel-hover:#e4ede9;--line:rgba(20,60,50,.09);--line-strong:rgba(20,60,50,.17);
   --text:#17251f;--muted:#54665e;--subtle:#84958d;
@@ -716,7 +716,7 @@ button:active:not(:disabled){transform:scale(.97)}button:disabled{opacity:.48;cu
 </div>
 <div class="segmented-tabs hero-seg-wrap" role="tablist"><button type="button" class="seg-tab active" data-hero-tab="create" role="tab" aria-selected="true" data-i18n="tab_create_room">Create room</button><button type="button" class="seg-tab" data-hero-tab="join" role="tab" aria-selected="false" data-i18n="tab_join_room">Join with code</button></div>
 <div id="heroCreatePane"><form id="createRoomForm"><div class="field"><label class="label" for="displayName" data-i18n="your_name_label">Your display name</label><input class="text-input" id="displayName" name="displayName" maxlength="32" placeholder="e.g. Alex" data-i18n-placeholder="name_placeholder" autocomplete="nickname" required></div>
-<div class="field"><label class="label" for="newRoomName"><span data-i18n="room_name_label">Room name</span> <span style="color:var(--subtle);font-weight:500" data-i18n="optional_tag">(optional)</span></label><input class="text-input" id="newRoomName" name="roomName" maxlength="60" placeholder="e.g. Product Sprint / Study Group" data-i18n-placeholder="room_name_placeholder"></div>
+<div class="field"><label class="label" for="newRoomName"><span data-i18n="room_name_label">Room name</span> <span style="color:var(--subtle);font-weight:500" data-i18n="optional_tag">(optional)</span></label><input class="text-input" id="newRoomName" name="roomName" maxlength="60" placeholder="e.g. Weekend Plans / Friends Room" data-i18n-placeholder="room_name_placeholder"></div>
 <button class="primary-button" id="createRoomButton" type="submit" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="create_room_btn">Create & open room</span></button></form>
 </div>
 <div id="heroJoinPane" hidden><form id="joinRoomForm"><div class="field"><label class="label" for="joinCode" data-i18n="room_code_or_link">Room code or invite link</label><input class="text-input join-code-input" id="joinCode" maxlength="500" placeholder="ABC123 or https://..." data-i18n-placeholder="join_code_placeholder" autocomplete="off" spellcheck="false" required></div>
@@ -882,7 +882,7 @@ setJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{}}
 profile_card_sub:'Tap to customize avatar, bio, language & theme',edit_btn:'Edit',your_rooms:'Your rooms',
 access_sub:'Start a live workspace or enter a 6-character code.',tab_create_room:'Create room',
 tab_join_room:'Join with code',your_name_label:'Your display name',name_placeholder:'e.g. Alex',
-room_name_label:'Room name',optional_tag:'(optional)',room_name_placeholder:'e.g. Product Sprint / Study Group',
+room_name_label:'Room name',optional_tag:'(optional)',room_name_placeholder:'e.g. Weekend Plans / Friends Room',
 list_public_group:'List in <strong>Public Groups</strong> directory',password_optional_placeholder:'Password (optional)',
 public_group_hint:'Anyone can discover this group in the public directory. Adding a password locks entry.',
 create_room_btn:'Create & open room',room_code_or_link:'Room code or invite link',
@@ -997,7 +997,7 @@ rt_lim8:'Session saving writes into a folder you pick on your device (or the dev
 edit_btn:'تعديل',your_rooms:'غرفك الخاصة',access_sub:'أنشئ مساحة عمل مشتركة أو أدخل رمز الغرفة المكون من 6 أحرف.',
 tab_create_room:'إنشاء غرفة',tab_join_room:'انضمام برمز',your_name_label:'اسم العرض الخاص بك',
 name_placeholder:'مثال: أحمد',room_name_label:'اسم الغرفة',optional_tag:'(اختياري)',
-room_name_placeholder:'مثال: مجموعة الدراسة / فريق العمل',list_public_group:'إدراج في دليل <strong>المجموعات العامة</strong>',
+room_name_placeholder:'مثال: خطط نهاية الأسبوع / غرفة الأصدقاء',list_public_group:'إدراج في دليل <strong>المجموعات العامة</strong>',
 password_optional_placeholder:'كلمة المرور (اختياري)',
 public_group_hint:'يمكن لأي شخص العثور على هذه المجموعة في الدليل العام. إضافة كلمة مرور يحمي الدخول.',
 create_room_btn:'إنشاء وفتح الغرفة',room_code_or_link:'رمز الغرفة أو رابط الدعوة',
@@ -2836,7 +2836,7 @@ function renderProfile(){
 }
 let stream=null,quality='1080p';
 function renderLive(){
- const roomName=document.querySelector('.room-title')?.textContent||recent()[0]?.name||'Study Room';
+ const roomName=document.querySelector('.room-title')?.textContent||recent()[0]?.name||'Runa Room';
  $('#v6Live').innerHTML=`<div class="v6-head"><button class="v6-iconbtn" id="v6LiveBack" aria-label="Back">${I.back}</button><div style="flex:1"><div style="font-size:22px;font-weight:700">${esc(roomName)}</div><small style="color:var(--v6-muted)" id="v6LiveSub">${L.shareScreen}</small></div><span class="v6-live-badge">● LIVE</span></div>
  <div class="v6-stage"><video id="v6Video" autoplay muted playsinline></video><div id="v6StageEmpty" style="position:absolute;text-align:center;color:var(--v6-muted);padding:24px">${L.preview}<br><small>${L.previewSub}</small></div></div>
  <div class="v6-card" style="margin-top:16px"><b>${L.quality}</b><div class="v6-seg">${['480p','720p','1080p','Auto'].map(q=>`<button data-q="${q}" class="${quality===q?'active':''}">${q}</button>`).join('')}</div>
