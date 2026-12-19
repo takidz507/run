@@ -1644,8 +1644,8 @@ const roomsEl=$('#v6Rooms'),landing=$('#landingScreen'),sheet=$('#v6Sheet');
 landing.prepend(roomsEl);roomsEl.hidden=false;
 document.querySelectorAll('#landingScreen .access-card,#landingScreen .quick-actions-grid').forEach(el=>sheet.appendChild(el));
 const AR=(localStorage.getItem('run_ui_lang')||'en')==='ar';
-const L=AR?{search:'ابحث عن غرف وأصدقاء',chips:{All:'الكل',Live:'مباشر',Unread:'غير مقروء',Pinned:'مثبت'},liveNow:'مباشر الآن',seeAll:'عرض الكل',startLive:'ابدأ غرفة مباشرة',ready:'جاهزة للانضمام',createInvite:'أنشئ غرفة وادعُ أصدقاءك',jump:'ارجع لغرفتك — راهي تستنى فيك',openRoom:'افتح الغرفة وكملوا المحادثة مع بعض.',sharing:'مشاركة وشات في غرفة وحدة',createShare:'أنشئ غرفة، شارك الكود، وابدأوا مع بعض في ثواني.',join:'ادخل',create:'إنشاء',yourRooms:'غرفك',noRooms:'ما كاش غرف بعد. اضغط + وأنشئ أول غرفة.',online:'متصل الآن',profile:'الملف',onlineChip:'متصل',edit:'تعديل الملف',share:'مشاركة',rooms:'غرف',friends:'أصدقاء',settings:'الإعدادات',leave:'مسح الغرف الأخيرة',shareScreen:'شارك شاشتك',preview:'معاينة شاشتك تبان هنا.',previewSub:'البث للغرفة هو الخطوة الجاية — هذه المعاينة على جهازك.',quality:'جودة البث',notSharing:'ما راكش تشارك بعد',watching:'يشاهدون الآن',invite:'دعوة',watchers:'الناس اللي في الغرفة يبانوا هنا.'}
-:{search:'Search rooms and friends',chips:{All:'All',Live:'Live',Unread:'Unread',Pinned:'Pinned'},liveNow:'Live now',seeAll:'See all',startLive:'Start a live room',ready:'ready to join',createInvite:'Create a room and invite your friends',jump:'Jump back in — your room is waiting',openRoom:'Open the room to continue the conversation together.',sharing:'Sharing and chat in one room',createShare:'Create a room, share the code, and start together in seconds.',join:'Join',create:'Create',yourRooms:'Your rooms',noRooms:'No rooms yet. Tap + to create your first room.',online:'online now',profile:'Profile',onlineChip:'Online',edit:'Edit profile',share:'Share',rooms:'Rooms',friends:'Friends',settings:'Settings',leave:'Clear recent rooms',shareScreen:'Share your screen',preview:'Your screen preview will appear here.',previewSub:'Room streaming is the next step — this preview is on your device.',quality:'Stream quality',notSharing:'Not sharing yet',watching:'Watching now',invite:'Invite',watchers:'People in the room will appear here.'};
+const L=AR?{search:'ابحث عن غرف وأصدقاء',chips:{All:'الكل',Live:'مباشر',Unread:'غير مقروء',Pinned:'مثبت'},liveNow:'مباشر الآن',seeAll:'عرض الكل',startLive:'ابدأ غرفة مباشرة',ready:'جاهزة للانضمام',createInvite:'أنشئ غرفة وادعُ أصدقاءك',jump:'ارجع لغرفتك — راهي تستنى فيك',openRoom:'افتح الغرفة وكملوا المحادثة مع بعض.',sharing:'مشاركة وشات في غرفة وحدة',createShare:'أنشئ غرفة، شارك الكود، وابدأوا مع بعض في ثواني.',join:'ادخل',create:'إنشاء',yourRooms:'غرفك',noRooms:'ما كاش غرف بعد.',emptyTitle:'أول غرفة ليك تبدأ من هنا',emptySub:'أنشئ غرفة جديدة وشارك الكود، ولا ادخل بكود وصلك من صديق.',joinCode:'ادخل بالكود',online:'متصل الآن',profile:'الملف',onlineChip:'متصل',edit:'تعديل الملف',share:'مشاركة',rooms:'غرف',friends:'أصدقاء',settings:'الإعدادات',leave:'مسح الغرف الأخيرة',shareScreen:'شارك شاشتك',preview:'معاينة شاشتك تبان هنا.',previewSub:'البث للغرفة هو الخطوة الجاية — هذه المعاينة على جهازك.',quality:'جودة البث',notSharing:'ما راكش تشارك بعد',watching:'يشاهدون الآن',invite:'دعوة',watchers:'الناس اللي في الغرفة يبانوا هنا.'}
+:{search:'Search rooms and friends',chips:{All:'All',Live:'Live',Unread:'Unread',Pinned:'Pinned'},liveNow:'Live now',seeAll:'See all',startLive:'Start a live room',ready:'ready to join',createInvite:'Create a room and invite your friends',jump:'Jump back in — your room is waiting',openRoom:'Open the room to continue the conversation together.',sharing:'Sharing and chat in one room',createShare:'Create a room, share the code, and start together in seconds.',join:'Join',create:'Create',yourRooms:'Your rooms',noRooms:'No rooms yet.',emptyTitle:'Your first room starts here',emptySub:'Create a new room and share the code, or join with a code a friend sent you.',joinCode:'Join with code',online:'online now',profile:'Profile',onlineChip:'Online',edit:'Edit profile',share:'Share',rooms:'Rooms',friends:'Friends',settings:'Settings',leave:'Clear recent rooms',shareScreen:'Share your screen',preview:'Your screen preview will appear here.',previewSub:'Room streaming is the next step — this preview is on your device.',quality:'Stream quality',notSharing:'Not sharing yet',watching:'Watching now',invite:'Invite',watchers:'People in the room will appear here.'};
 const recent=()=>{try{return JSON.parse(localStorage.getItem('run_recent_rooms_v1')||'[]')}catch{return[]}};
 const previews=()=>{try{return JSON.parse(localStorage.getItem('run_recent_preview_v1')||'{}')}catch{return{}}};
 const profileName=()=>($('#landingProfileName')?.textContent||'Taqi').trim();
@@ -1656,6 +1656,7 @@ function renderRooms(){
  let shown=list.filter(r=>(r.name+' '+r.code).toLowerCase().includes(query));
  if(filter==='Unread')shown=shown.filter(r=>prev[r.code]&&(!prev[r.code].seenAt||prev[r.code].at>prev[r.code].seenAt));
  const first=shown[0];
+ document.body.classList.toggle('v6-empty-home',!shown.length);
  roomsEl.innerHTML=`<div class="v6-head"><img class="v6-logo" src="runa-mark-gradient.svg" alt=""><div class="v6-title">Runa</div>
  <button class="v6-iconbtn" id="v6Bell" aria-label="Notifications">${I.bell}<span class="v6-bell-dot"></span></button><button class="v6-avatar" id="v6Me">${esc((name[0]||'T').toUpperCase())}</button></div>
  <label class="v6-search">${I.search}<input id="v6Search" placeholder="${L.search}" value="${esc(query)}"></label>
@@ -1669,12 +1670,13 @@ function renderRooms(){
  <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--v6-muted)" id="v6Presence">● ${L.online}</span>
  <button class="v6-join" id="v6LiveJoin">${first?L.join:L.create}</button></div></div>
  <div class="v6-sec"><h2>${L.yourRooms}</h2><button id="v6Add" aria-label="Create or join room">${I.plus}</button></div>
- <div>${shown.length?shown.map((r,i)=>{const p=prev[r.code];const unread=p&&(!p.seenAt||p.at>p.seenAt);return `<button class="v6-room" data-join="${esc(r.code)}"><span class="v6-orb" style="background:${tones[i%5]}">${esc((r.name||'R')[0].toUpperCase())}</span><span><b>${esc(r.name||'Room')}</b><small>${esc(r.code)}${p?'<br>'+esc(p.author)+': '+esc(p.text):''}</small></span><span class="rail">${p?new Date(p.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''}${unread?'<br><span class="v6-unread">•</span>':''}</span></button>`}).join(''):'<div class="v6-card" style="color:var(--v6-muted)">'+L.noRooms+'</div>'}</div>`;
+ <div>${shown.length?shown.map((r,i)=>{const p=prev[r.code];const unread=p&&(!p.seenAt||p.at>p.seenAt);return `<button class="v6-room" data-join="${esc(r.code)}"><span class="v6-orb" style="background:${tones[i%5]}">${esc((r.name||'R')[0].toUpperCase())}</span><span><b>${esc(r.name||'Room')}</b><small>${esc(r.code)}${p?'<br>'+esc(p.author)+': '+esc(p.text):''}</small></span><span class="rail">${p?new Date(p.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''}${unread?'<br><span class="v6-unread">•</span>':''}</span></button>`}).join(''):'<div class="v6-card v6-empty"><span class="v6-empty-orb">'+I.plus+'</span><h3>'+L.emptyTitle+'</h3><p>'+L.emptySub+'</p><div class="v6-empty-actions"><button type="button" class="v6-empty-primary" data-empty-action="create">'+L.create+'</button><button type="button" class="v6-empty-secondary" data-empty-action="join">'+L.joinCode+'</button></div></div>'}</div>`;
  $('#v6Search').addEventListener('input',e=>{query=e.target.value.toLowerCase();const pos=e.target.selectionStart;renderRooms();const s=$('#v6Search');s.focus();s.setSelectionRange(pos,pos)});
  roomsEl.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{filter=b.dataset.chip;renderRooms()});
  roomsEl.querySelectorAll('[data-join]').forEach(b=>b.onclick=()=>join(b.dataset.join));
  $('#v6LiveJoin').onclick=()=>first?join(first.code):sheet.classList.add('open');
  $('#v6Add').onclick=()=>sheet.classList.add('open');
+ roomsEl.querySelectorAll('[data-empty-action]').forEach(b=>b.onclick=()=>{sheet.classList.add('open');document.querySelector('[data-hero-tab="'+b.dataset.emptyAction+'"]')?.click()});
  $('#v6Bell').onclick=()=>$('#onlineUsersBtn')?.click();
  $('#v6Me').onclick=()=>show('profile');
  const pc=$('#appPresenceCount')?.textContent;if(pc)$('#v6Presence').textContent='● '+pc+' '+L.online;
@@ -1874,6 +1876,46 @@ body:has(.v6-sheet.open) .v6-nav,body:has(.v6-sheet.open) .v6-fab{display:none}
 .v6-fab{right:auto;inset-inline-end:22px}
 .v6-unread{width:11px;height:11px;min-width:11px;font-size:0;background:#2fd3ae;box-shadow:0 0 10px rgba(47,211,174,.8)}
 .v6-avatar,.v6-orb{line-height:1.15;padding-bottom:3px}
+
+/* ---- home empty state + FAB clearance (Premium 2.0 polish) ---- */
+#landingScreen{padding-bottom:calc(196px + env(safe-area-inset-bottom))!important}
+.v6-empty{text-align:center;padding:28px 22px 24px}
+.v6-empty-orb{width:58px;height:58px;margin:0 auto 14px;border-radius:19px;display:grid;place-items:center;background:rgba(47,211,174,.14);border:1px solid rgba(47,211,174,.32);color:var(--v6-mint)}
+.v6-empty h3{margin:0 0 8px;font-size:19px}
+.v6-empty p{margin:0 auto 20px;max-width:330px;color:var(--v6-muted);line-height:1.65;font-size:14.5px}
+.v6-empty-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v6-empty-actions button{min-height:52px;border-radius:16px;font-size:15.5px;font-weight:700;cursor:pointer}
+.v6-empty-primary{border:0;background:var(--v6-mint);color:#04241c}
+.v6-empty-secondary{border:1px solid var(--v6-line);background:rgba(255,255,255,.05);color:var(--v6-text)}
+.v6-nav{bottom:calc(12px + env(safe-area-inset-bottom));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
+.v6-fab{bottom:calc(130px + env(safe-area-inset-bottom));inset-inline-end:max(22px,env(safe-area-inset-left),env(safe-area-inset-right));box-shadow:0 12px 30px rgba(20,184,150,.32)}
+@media(max-width:380px){.v6-empty-actions{grid-template-columns:1fr}}
+body.v6-empty-home .v6-fab{display:none}
+body.v6-empty-home #landingScreen{padding-top:12px!important}
+body.v6-empty-home .v6-head{margin-bottom:14px}
+body.v6-empty-home .v6-search{height:52px}
+body.v6-empty-home .v6-chips{margin:12px 0 14px}
+body.v6-empty-home .v6-sec{margin:14px 2px 10px}
+body.v6-empty-home .v6-live h3{margin:14px 0 6px}
+body.v6-empty-home .v6-live p{margin-bottom:14px}
+body.v6-empty-home .v6-empty{padding:22px 20px 20px}
+body.v6-empty-home .v6-empty-orb{width:48px;height:48px;margin-bottom:10px;border-radius:16px}
+body.v6-empty-home .v6-empty p{margin-bottom:16px}
+body.v6-empty-home .v6-card{padding:16px}
+body.v6-empty-home .v6-empty{padding:18px 18px 16px}
+body.v6-empty-home .v6-live-top small{line-height:1.35}
+body.v6-empty-home .v6-join{padding:11px 30px}
+body.v6-empty-home .v6-empty p{font-size:14px;line-height:1.55}
+body.v6-empty-home .v6-empty-actions button{min-height:48px}
+body.v6-empty-home .v6-iconbtn,body.v6-empty-home .v6-avatar{width:42px;height:42px}
+body.v6-empty-home .v6-chip{padding:7px 16px}
+body.v6-empty-home .v6-live h3{font-size:20px}
+body.v6-empty-home .v6-empty-orb{width:42px;height:42px}
+body.v6-empty-home .v6-empty h3{font-size:18px;margin-bottom:6px}
+body.v6-empty-home .v6-sec h2{font-size:18px}
+
+
+
 @media (max-width:767px){.modal{border-radius:26px!important;padding:22px 18px}.v6-sheet{padding-inline:18px}}
 </style>
 <script id="runa-v7-js">
